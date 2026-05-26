@@ -3,25 +3,56 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f8f7f4;
+  --foreground: #0a1628;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* ── Form inputs ── */
+@layer components {
+  .field-input {
+    @apply w-full rounded-lg border-2 border-gray-300 bg-white px-4 py-3 text-xl text-navy
+           focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30
+           transition-colors min-h-[56px];
+  }
+
+  .field-label {
+    @apply block text-lg font-semibold text-navy mb-2;
+  }
+
+  .field-error {
+    @apply mt-2 text-base font-medium text-red-600;
+  }
+
+  .section-card {
+    @apply bg-white rounded-2xl shadow-md border border-gray-100 p-8;
+  }
+
+  .section-heading {
+    @apply text-2xl font-bold text-navy border-b-2 border-gold pb-3 mb-8 tracking-wide uppercase;
+  }
+}
+
+/* ── Print / PDF styles ── */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #deed-document,
+  #deed-document * {
+    visibility: visible;
+  }
+  #deed-document {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    padding: 40px !important;
   }
 }
